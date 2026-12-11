@@ -1,0 +1,115 @@
+# Test Results
+
+Run: `python -m pytest -v` on 2026-11-27 17:30, Windows 11, Python 3.14.4.
+
+```
+tests/test_budget.py::test_budget_levels[0-normal] PASSED
+tests/test_budget.py::test_budget_levels[749.99-normal] PASSED
+tests/test_budget.py::test_budget_levels[750-warning] PASSED
+tests/test_budget.py::test_budget_levels[899.99-warning] PASSED
+tests/test_budget.py::test_budget_levels[900-critical] PASSED
+tests/test_budget.py::test_budget_levels[1000-critical] PASSED
+tests/test_budget.py::test_budget_levels[1000.01-exceeded] PASSED
+tests/test_budget.py::test_monthly_budget_calculations PASSED
+tests/test_budget.py::test_exceeded_budget_and_alert_order PASSED
+tests/test_budget.py::test_set_budget_updates_instead_of_duplicating PASSED
+tests/test_budget.py::test_budget_validation PASSED
+tests/test_budget.py::test_copy_budgets PASSED
+tests/test_finance.py::test_add_income PASSED
+tests/test_finance.py::test_add_expense PASSED
+tests/test_finance.py::test_update_transaction PASSED
+tests/test_finance.py::test_delete_transaction PASSED
+tests/test_finance.py::test_rejects_invalid_amounts[-5] PASSED
+tests/test_finance.py::test_rejects_invalid_amounts[0] PASSED
+tests/test_finance.py::test_rejects_invalid_amounts[abc] PASSED
+tests/test_finance.py::test_rejects_invalid_amounts[] PASSED
+tests/test_finance.py::test_rejects_invalid_amounts[1.234] PASSED
+tests/test_finance.py::test_rejects_invalid_amounts[1e400] PASSED
+tests/test_finance.py::test_rejects_invalid_dates[2026-02-30] PASSED
+tests/test_finance.py::test_rejects_invalid_dates[31/31/2026] PASSED
+tests/test_finance.py::test_rejects_invalid_dates[yesterday] PASSED
+tests/test_finance.py::test_rejects_invalid_dates[] PASSED
+tests/test_finance.py::test_rejects_empty_description_and_wrong_category_kind PASSED
+tests/test_finance.py::test_accepts_alternative_date_formats PASSED
+tests/test_finance.py::test_decimal_totals_are_exact PASSED
+tests/test_finance.py::test_filter_search_and_sort PASSED
+tests/test_finance.py::test_category_totals_and_most_expensive PASSED
+tests/test_finance.py::test_category_management PASSED
+tests/test_finance.py::test_database_rejects_invalid_rows_directly PASSED
+tests/test_groups.py::test_shared_expense_split_methods_are_stored PASSED
+tests/test_groups.py::test_invalid_split_is_not_saved PASSED
+tests/test_groups.py::test_payer_and_participants_must_be_members PASSED
+tests/test_groups.py::test_update_shared_expense_recomputes_shares PASSED
+tests/test_groups.py::test_member_removal_rules PASSED
+tests/test_groups.py::test_group_and_member_validation PASSED
+tests/test_groups.py::test_delete_group_cascades PASSED
+tests/test_persistence.py::test_first_launch_creates_schema PASSED
+tests/test_persistence.py::test_data_survives_restart PASSED
+tests/test_persistence.py::test_backup_and_restore_roundtrip PASSED
+tests/test_persistence.py::test_restore_rejects_invalid_files PASSED
+tests/test_persistence.py::test_failed_multi_step_write_rolls_back PASSED
+tests/test_reports.py::test_all_pdf_reports PASSED
+tests/test_reports.py::test_reports_work_on_empty_database PASSED
+tests/test_reports.py::test_csv_and_excel_exports PASSED
+tests/test_reports.py::test_csv_import_roundtrip PASSED
+tests/test_reports.py::test_analytics_metrics_and_insights PASSED
+tests/test_reports.py::test_demo_data_is_consistent PASSED
+tests/test_settlements.py::test_spec_example_balances PASSED
+tests/test_settlements.py::test_minimize_finds_fewest_transfers PASSED
+tests/test_settlements.py::test_minimize_matches_brute_force_on_random_groups[0] PASSED
+tests/test_settlements.py::test_minimize_matches_brute_force_on_random_groups[1] PASSED
+tests/test_settlements.py::test_minimize_matches_brute_force_on_random_groups[2] PASSED
+tests/test_settlements.py::test_minimize_matches_brute_force_on_random_groups[3] PASSED
+tests/test_settlements.py::test_minimize_matches_brute_force_on_random_groups[4] PASSED
+tests/test_settlements.py::test_minimize_matches_brute_force_on_random_groups[5] PASSED
+tests/test_settlements.py::test_minimize_matches_brute_force_on_random_groups[6] PASSED
+tests/test_settlements.py::test_minimize_matches_brute_force_on_random_groups[7] PASSED
+tests/test_settlements.py::test_minimize_matches_brute_force_on_random_groups[8] PASSED
+tests/test_settlements.py::test_minimize_matches_brute_force_on_random_groups[9] PASSED
+tests/test_settlements.py::test_minimize_matches_brute_force_on_random_groups[10] PASSED
+tests/test_settlements.py::test_minimize_matches_brute_force_on_random_groups[11] PASSED
+tests/test_settlements.py::test_minimize_matches_brute_force_on_random_groups[12] PASSED
+tests/test_settlements.py::test_minimize_matches_brute_force_on_random_groups[13] PASSED
+tests/test_settlements.py::test_minimize_matches_brute_force_on_random_groups[14] PASSED
+tests/test_settlements.py::test_minimize_matches_brute_force_on_random_groups[15] PASSED
+tests/test_settlements.py::test_minimize_matches_brute_force_on_random_groups[16] PASSED
+tests/test_settlements.py::test_minimize_matches_brute_force_on_random_groups[17] PASSED
+tests/test_settlements.py::test_minimize_matches_brute_force_on_random_groups[18] PASSED
+tests/test_settlements.py::test_minimize_matches_brute_force_on_random_groups[19] PASSED
+tests/test_settlements.py::test_minimize_matches_brute_force_on_random_groups[20] PASSED
+tests/test_settlements.py::test_minimize_matches_brute_force_on_random_groups[21] PASSED
+tests/test_settlements.py::test_minimize_matches_brute_force_on_random_groups[22] PASSED
+tests/test_settlements.py::test_minimize_matches_brute_force_on_random_groups[23] PASSED
+tests/test_settlements.py::test_minimize_matches_brute_force_on_random_groups[24] PASSED
+tests/test_settlements.py::test_minimize_rejects_inconsistent_balances PASSED
+tests/test_settlements.py::test_settlement_updates_balances_and_can_be_undone PASSED
+tests/test_settlements.py::test_partial_settlements_then_fully_settled PASSED
+tests/test_settlements.py::test_settlement_validation PASSED
+tests/test_settlements.py::test_self_net_balance_across_groups PASSED
+tests/test_splitter.py::test_equal_split_even PASSED
+tests/test_splitter.py::test_equal_split_distributes_leftover_cents PASSED
+tests/test_splitter.py::test_equal_split_always_sums_to_total[0.01-3] PASSED
+tests/test_splitter.py::test_equal_split_always_sums_to_total[999.99-7] PASSED
+tests/test_splitter.py::test_equal_split_always_sums_to_total[1-6] PASSED
+tests/test_splitter.py::test_equal_split_always_sums_to_total[12345.67-11] PASSED
+tests/test_splitter.py::test_custom_split_valid PASSED
+tests/test_splitter.py::test_custom_split_must_match_total[amounts0-left to assign] PASSED
+tests/test_splitter.py::test_custom_split_must_match_total[amounts1-over the total] PASSED
+tests/test_splitter.py::test_custom_split_must_match_total[amounts2-negative] PASSED
+tests/test_splitter.py::test_custom_split_must_match_total[amounts3-valid number] PASSED
+tests/test_splitter.py::test_percentage_split_valid PASSED
+tests/test_splitter.py::test_percentage_split_rounding_sums_exactly PASSED
+tests/test_splitter.py::test_percentage_split_rejects_invalid[pcts0] PASSED
+tests/test_splitter.py::test_percentage_split_rejects_invalid[pcts1] PASSED
+tests/test_splitter.py::test_percentage_split_rejects_invalid[pcts2] PASSED
+tests/test_splitter.py::test_percentage_split_rejects_invalid[pcts3] PASSED
+tests/test_splitter.py::test_percentage_split_rejects_invalid[pcts4] PASSED
+tests/test_splitter.py::test_percentage_split_rejects_invalid[pcts5] PASSED
+tests/test_splitter.py::test_dispatcher_and_participant_rules PASSED
+tests/test_ui_smoke.py::test_every_page_renders_in_both_themes PASSED
+tests/test_ui_smoke.py::test_transaction_dialog_validates_and_saves PASSED
+tests/test_ui_smoke.py::test_group_flow_through_ui PASSED
+tests/test_ui_smoke.py::test_other_dialogs_open PASSED
+tests/test_ui_smoke.py::test_calendar_popup PASSED
+============================ 108 passed in 24.42s =============================
+```
